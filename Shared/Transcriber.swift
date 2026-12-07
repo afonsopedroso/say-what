@@ -98,7 +98,7 @@ final class LocalWhisper {
         }
         let results = try await pipe.transcribe(audioArray: samples, decodeOptions: opts)
         let text = results.map(\.text).joined(separator: " ")
-            .replacingOccurrences(of: "<|[^>]*|>", with: "", options: .regularExpression)
+            .replacingOccurrences(of: "<\\|[^>]*\\|>", with: "", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         return Transcript(text: text, language: lang)
     }
